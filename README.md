@@ -4,7 +4,7 @@ This repository provides a Linux kernel `tinydrm` driver for e-paper display pan
 
 **Important Note on Contribution**: The core of this driver is based on a [patch series by Devarsh Thakkar from Texas Instruments](https://lore.gitlab.freedesktop.org/drm-ai-reviews/20260430183311.2978142-1-devarsht@ti.com/). **My contribution is specifically adding support and bug fixes for the Waveshare/GoodDisplay 2.7" E-ink panel (GDEY027T91) and the 4.2" E-ink panel (GDEY042T81).**
 
-## Hardware Compatibility Warning ⚠️
+## Hardware Compatibility Warning 
 
 This driver is designed for panels using the SSD16xx controllers. 
 
@@ -127,4 +127,4 @@ sudo con2fbmap 1 1
 
 ## License
 
-GPL-2.0-only
+GPL-3.0-or-later
