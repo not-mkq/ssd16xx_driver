@@ -1,0 +1,46 @@
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+
+/ {
+    compatible = "brcm,bcm2835";
+
+    /* Fragment 0: 精准狙击并踢掉 0 号坑位的 spidev */
+    fragment@0 {
+        target = <&spidev0>;
+        __overlay__ {
+            status = "disabled";
+        };
+    };
+
+    /* Fragment 1: 顺手把 1 号坑位的 spidev 也踢掉（可选，但推荐） */
+    fragment@1 {
+        target = <&spidev1>;
+        __overlay__ {
+            status = "disabled";
+        };
+    };
+
+    /* Fragment 2: 在干净的 SPI0 总线上挂载我们的墨水屏 */
+    fragment@2 {
+        target = <&spi0>;
+        __overlay__ {
+            status = "okay";
+            #address-cells = <1>;
+            #size-cells = <0>;
+
+            epaper_display: display@0 {
+                compatible = "gooddisplay,gdey027t91";  
+                reg = <0>;  
+                spi-max-frequency = <4000000>;
+
+                reset-gpios = <&gpio 17 GPIO_ACTIVE_LOW>;
+                busy-gpios  = <&gpio 24 GPIO_ACTIVE_HIGH>;
+                dc-gpios    = <&gpio 25 GPIO_ACTIVE_HIGH>;
+
+                rotation = <0>;
+            };
+        };
+    };
+};
